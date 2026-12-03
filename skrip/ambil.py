@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(__file__))
 from olah import olah
+from cocok2024 import tambah_d24
 
 API = "https://api-rekrutmen.bkn.go.id/portal/api"
 POLA_EVENT = re.compile(os.environ.get("POLA_EVENT", r"casn nasional"), re.I)   # seleksi yang diambil
@@ -63,6 +64,10 @@ def main():
         if lama and lama.get("total") and len(formasi) < BATAS_TURUN * lama["total"]:
             raise ValueError(f"jumlah formasi turun tajam: {len(formasi)} dari sebelumnya {lama['total']}")
         hasil = olah(events, formasi, os.path.join(DIR, "wilayah.json"), os.path.join(DIR, "koreksi.json"), sekarang)
+        try:  # data persaingan 2024; kalau gagal, formasi tetap jalan tanpa d24
+            tambah_d24(hasil, os.path.join(DIR, "data2024.json"))
+        except Exception as e:
+            print("Data 2024 dilewati:", e)
         # tulis hanya kalau isinya berubah (waktu ambil tidak dihitung)
         sidik = hashlib.sha256(json.dumps({**hasil, "diambil": ""}, sort_keys=True).encode()).hexdigest()
         berubah = sidik != st.get("sidik")
