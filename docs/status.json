@@ -1,11 +1,11 @@
 {
  "ok": true,
- "terakhir_coba": "2026-12-07T16:32:49+07:00",
- "terakhir_berhasil": "2026-12-07T16:32:49+07:00",
+ "terakhir_coba": "2026-12-07T17:50:23+07:00",
+ "terakhir_berhasil": "2026-12-07T17:50:23+07:00",
  "gagal_beruntun": 0,
  "pesan": "",
- "total": 21429,
- "kebutuhan": 132498,
- "sidik": "ce80903b04edb5d557f5180f60d494a60a201595ac09e17a1477d19e8f7df5fc",
- "data_berubah_terakhir": "2026-12-06T21:53:02+07:00"
+ "total": 28683,
+ "kebutuhan": 142954,
+ "sidik": "314946814683d5b42777083f18997bf30d3b602abf16d70f14931f0e242fce20",
+ "data_berubah_terakhir": "2026-12-07T17:50:23+07:00"
 }
